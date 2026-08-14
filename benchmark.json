@@ -1,7 +1,7 @@
 {
   "name": "Reference Reconstruction Challenge",
   "protocol_version": "v1",
-  "release_status": "draft",
+  "release_status": "released",
   "benchmark_branch": "benchmark/reference-v1",
   "benchmark_tag": "reference-v1",
   "allowed_changed_files": [
@@ -13,7 +13,7 @@
   },
   "reference": {
     "path": "reference/reference.png",
-    "sha256": null
+    "sha256": 1d76c4be52db98c47ea7772ae01936194d2622a17a61cf904733fa684a97771d
   },
   "capture": {
     "width": 900,
