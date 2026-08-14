@@ -1,0 +1,26 @@
+{
+  "$comment": "Shared turntable settings. Every value here applies identically to every run so the four turntables stay directly comparable. Nothing in this file is derived per-model except cameraDistance, which is measured across ALL runs listed below and then applied uniformly.",
+
+  "runsRoot": null,
+  "$runsRootNote": "Directory that CONTAINS the run directories below. null = resolve at runtime: --runs-root <path> (relative to the invoking cwd), else $TURNTABLE_RUNS_ROOT, else an upward search for an ancestor holding every run. A string here is resolved relative to THIS FILE and pins the root permanently. Run dirs are never resolved relative to this utility's own location.",
+
+  "runs": [
+    { "id": "a01", "dir": "run-20260814-a01" },
+    { "id": "a02", "dir": "run-20260814-a02" },
+    { "id": "a03", "dir": "run-20260814-a03" },
+    { "id": "a04", "dir": "run-20260814-a04" }
+  ],
+  "$runsNote": "id is the convenient handle (outputs/<id>/, `npm run render -- a01`); dir is resolved against the runs root.",
+
+  "frameCount": 72,
+  "startAzimuthDegrees": 0,
+  "rotationDirection": "increasing-azimuth",
+
+  "fps": 25,
+  "gifWidth": 600,
+  "mp4Crf": 14,
+  "mp4Preset": "slow",
+
+  "cameraDistance": null,
+  "$cameraDistanceNote": "null = measure across all runs and use max(harness computeCameraDistance). Set a number to pin it permanently."
+}

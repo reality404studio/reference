@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="color-scheme" content="dark" />
+    <title>Turntable capture surface</title>
+    <style>
+      /* Mirrors the benchmark harness `.capture-mode` geometry: the #viewport
+         box is locked to 900x600 CSS pixels so the canvas is displayed 1:1 with
+         its 900x600 WebGL drawing buffer and screenshots are not resampled. */
+      html, body { margin: 0; padding: 0; background: #171b1d; }
+      #viewport {
+        position: relative;
+        overflow: hidden;
+        width: 900px;
+        height: 600px;
+        background: #171b1d;
+      }
+      #viewport canvas { display: block; width: 100%; height: 100%; }
+    </style>
+  </head>
+  <body>
+    <section id="viewport" aria-label="Turntable render surface"></section>
+    <script type="module" src="/src/turntable.js"></script>
+  </body>
+</html>

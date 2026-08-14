@@ -1,0 +1,22 @@
+{
+  "name": "turntable",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "360 turntable renderer for the Reference Reconstruction benchmark runs. Run directories are resolved against a runs root supplied at invocation, not against this directory.",
+  "scripts": {
+    "render": "node scripts/render.js",
+    "render:all": "node scripts/render.js --all",
+    "measure": "node scripts/render.js --all --measure-only",
+    "verify": "node scripts/verify.js",
+    "contact-sheet": "node scripts/contact-sheet.js",
+    "install-browser": "playwright install chromium"
+  },
+  "dependencies": {
+    "three": "0.180.0"
+  },
+  "devDependencies": {
+    "playwright": "1.62.1",
+    "vite": "7.3.6"
+  }
+}
