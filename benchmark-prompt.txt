@@ -1,0 +1,21 @@
+You are given a preconfigured Three.js environment.
+
+Recreate the character shown in the provided reference image as a fully three-dimensional model.
+
+Implement only the function below:
+
+export function createModel(THREE) {
+  const root = new THREE.Group();
+
+  // Build the referenced character here.
+
+  return root;
+}
+
+Rules:
+- Use only Three.js geometry and materials created in code.
+- Do not load external models, textures, images, SVGs, fonts, or other assets.
+- Do not create cameras, lights, controls, renderers, backgrounds, or HTML.
+- The returned object must be fully three-dimensional and visually coherent from arbitrary viewpoints.
+- Match the provided reference image as closely as possible.
+- Return only the complete contents of submission.js.

@@ -1,0 +1,86 @@
+name: Reference Reconstruction Challenge v1
+
+on:
+  pull_request:
+    branches:
+      - benchmark/reference-v1
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: reference-v1-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  protocol-evidence:
+    name: Protocol evidence
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      RUN_ID: pr-${{ github.event.pull_request.number }}-${{ github.event.pull_request.head.sha }}
+      BENCHMARK_OUTPUT_DIR: results/local
+
+    steps:
+      - name: Check out frozen benchmark
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          ref: benchmark/reference-v1
+          fetch-depth: 0
+          persist-credentials: false
+          path: benchmark
+
+      - name: Check out untrusted run without credentials
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: ${{ github.event.pull_request.head.repo.full_name }}
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+          path: run-head
+
+      - name: Resolve immutable identity
+        shell: bash
+        run: |
+          branch_sha="$(git -C benchmark rev-parse HEAD)"
+          tag_sha="$(git -C benchmark rev-parse 'reference-v1^{commit}')"
+          head_sha="$(git -C run-head rev-parse HEAD)"
+          {
+            echo "BENCHMARK_BRANCH_SHA=$branch_sha"
+            echo "BENCHMARK_TAG_SHA=$tag_sha"
+            echo "BENCHMARK_BASE_SHA=$tag_sha"
+            echo "BENCHMARK_HEAD_SHA=$head_sha"
+            echo "BENCHMARK_GIT_WORKTREE=$GITHUB_WORKSPACE/run-head"
+          } >> "$GITHUB_ENV"
+
+      - name: Inject only the submitted model
+        run: cp run-head/src/submission.js benchmark/src/submission.js
+
+      - name: Set up exact Node runtime
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version-file: benchmark/.node-version
+          cache: npm
+          cache-dependency-path: benchmark/package-lock.json
+
+      - name: Install pinned dependencies without lifecycle scripts
+        working-directory: benchmark
+        run: npm ci --ignore-scripts
+
+      - name: Install pinned Playwright Chromium
+        working-directory: benchmark
+        run: npx playwright install --with-deps chromium
+
+      - name: Validate and generate two-pass evidence
+        working-directory: benchmark
+        run: npm run evidence -- --strict-release
+
+      - name: Upload protocol evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: reference-run-${{ github.event.pull_request.number }}-${{ github.event.pull_request.head.sha }}
+          path: benchmark/results/local
+          if-no-files-found: warn
+          retention-days: 90

@@ -1,0 +1,24 @@
+{
+  "name": "reference-reconstruction-benchmark",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "capture": "node scripts/capture.js",
+    "validate": "node scripts/validate-protocol.js",
+    "evidence": "npm run validate && npm run capture && npm run validate -- --capture results/local",
+    "install-browser": "playwright install chromium",
+    "test:normalization": "node scripts/check-normalization.js",
+    "test": "npm run test:normalization && npm run validate && npm run build"
+  },
+  "dependencies": {
+    "three": "0.180.0"
+  },
+  "devDependencies": {
+    "playwright": "1.62.1",
+    "vite": "7.3.6"
+  }
+}

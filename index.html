@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark" />
+    <title>Reference Reconstruction Challenge</title>
+  </head>
+  <body>
+    <main class="shell">
+      <header>
+        <div>
+          <p class="eyebrow">Three.js benchmark harness</p>
+          <h1>Reference Reconstruction Challenge viewer</h1>
+        </div>
+        <p class="hint">Drag to orbit · scroll to zoom · right-drag to pan</p>
+      </header>
+      <section id="viewport" aria-label="Interactive 3D model viewer"></section>
+      <dl id="metrics" aria-live="polite">
+        <div><dt>Submission</dt><dd id="submission-name">Loading…</dd></div>
+        <div><dt>Bounds</dt><dd id="bounds">—</dd></div>
+        <div><dt>Triangles</dt><dd id="triangles">—</dd></div>
+        <div><dt>Draw calls</dt><dd id="draw-calls">—</dd></div>
+        <div><dt>Objects</dt><dd id="objects">—</dd></div>
+      </dl>
+      <pre id="error" role="alert" hidden></pre>
+    </main>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
