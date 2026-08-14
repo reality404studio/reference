@@ -2,7 +2,7 @@ export function createModel(THREE) {
   const root = new THREE.Group();
   const geometry = new THREE.BoxGeometry(2, 3, 1.5);
   const material = new THREE.MeshStandardMaterial({
-    color: 0x7fa4a8,
+    color: 0xef89bb,
     roughness: 0.72,
     metalness: 0.05,
   });
